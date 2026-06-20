@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Scanner Auto-Layout Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Universal Auto-Crop Printing Layout</h1>
+
+    <div class="controls">
+        <div class="card">
+            <label>Target Paper Size</label>
+            <select id="paperSize">
+                <option value="letter">Letter (Short Bond Paper)</option>
+                <option value="legal">Legal (Long Bond Paper)</option>
+                <option value="a4">A4</option>
+            </select>
+        </div>
+
+        <div class="card">
+            <label>Front Document Scan (JPG / PNG)</label>
+            <input type="file" id="frontFile" accept="image/*">
+            <div id="frontWrapper" style="display:none; margin-top:15px;">
+                <img id="frontRaw" style="display:none;">
+                <canvas id="frontCanvas" style="display:block; max-width:100%; border:1px solid #cbd5e1; border-radius:6px; cursor:crosshair;"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <label>Back Document Scan (JPG / PNG)</label>
+            <input type="file" id="backFile" accept="image/*">
+            <div id="backWrapper" style="display:none; margin-top:15px;">
+                <img id="backRaw" style="display:none;">
+                <canvas id="backCanvas" style="display:block; max-width:100%; border:1px solid #cbd5e1; border-radius:6px; cursor:crosshair;"></canvas>
+            </div>
+        </div>
+        
+        </div>
+</div>
+
+
+        <div class="buttons">
+<button id="autoDetectBtn">
+
+    Auto Detect ID
+</button>
+            <button id="generateBtn">Crop & Build Layout</button>
+            <button id="printBtn">Print Sheet</button>
+            <button id="savePdfBtn">Save PDF</button>
+        </div>
+    </div>
+
+    <div class="previewSection">
+        <h2>Single-Page Layout Preview</h2>
+        
+        <div id="singlePageSheet" class="print-sheet size-letter">
+            <div class="idBlock">
+                <img id="frontPreview">
+            </div>
+            <div class="idBlock">
+                <img id="backPreview">
+            </div>
+        </div>
+    </div>
+</div>
+<script async src="https://docs.opencv.org/4.x/opencv.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

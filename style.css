@@ -1,0 +1,107 @@
+/* Layout for the printed sheet */
+.print-sheet { 
+    background: white; 
+    margin: 0 auto; 
+    padding: 10mm; /* Reduced padding to ensure it fits */
+    width: 210mm; 
+    height: 290mm; /* Slightly less than 297mm to prevent overflow */
+    box-sizing: border-box; /* Crucial: includes padding in height calculation */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20mm; /* Reduced gap to ensure it fits on one page */
+    overflow: hidden;
+}
+/* Individual container for each ID */
+.idBlock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+/* Removes the placeholder text and line, but keeps the space */
+.idBlock::after {
+    content: ""; 
+    display: block;
+    margin-top: 30px; /* Adjust this to control the vertical space for the signature */
+    height: 20px;     /* Keeps the area open without adding text */
+}
+
+.idBlock img {
+    width: 85.6mm; /* Standard ID width */
+    height: auto;
+    display: block;
+}
+
+/* Add these to style.css to clean up the interface */
+.controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two columns for ID scans */
+    gap: 20px;
+}
+
+/* Force the paper size card to span both columns */
+.controls .card:first-child {
+    grid-column: span 2;
+}
+
+/* Ensure consistent card styling */
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+button {
+    padding: 12px 24px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover { background-color: #1d4ed8; }
+
+#printBtn { background-color: #059669; } /* Green for print */
+
+@media print {
+    /* Hide everything on the page */
+    body * {
+        visibility: hidden;
+    }
+
+    /* Only show the print sheet */
+    .print-sheet, .print-sheet * {
+        visibility: visible;
+    }
+
+    /* Force the print sheet to be the only thing on the page */
+    .print-sheet {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        /* Ensure it doesn't exceed 1 page height */
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    /* Hide the controls */
+    .controls, h1, .previewSection h2 {
+        display: none !important;
+    }
+}
